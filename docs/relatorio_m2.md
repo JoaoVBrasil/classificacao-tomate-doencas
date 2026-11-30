@@ -4,6 +4,10 @@
 
 **Integrantes:** João Vitor Schwambach Brasil e Luiz Gustavo Machado Muller.
 
+> Registro histórico da M2, datado de 27/10/2026. Estados descritos como não
+> implementados, planejados ou sem confirmação referem-se àquela etapa; para o
+> estado final, consultar [`relatorio_final.md`](relatorio_final.md).
+
 ## 1. Problema e objetivos atuais
 
 O projeto investiga quatro rótulos de imagens de tomate: saudável, requeima
@@ -13,9 +17,9 @@ descritores clássicos de cor e textura podem apoiar a classificação. A M2 ent
 um fluxo parcial executável: leitura → máscara HSV → morfologia/componentes →
 descritores → métricas/arquivos verificáveis.
 
-O classificador, uma partição de dados livre de imagens derivadas e a avaliação
-com máscaras de referência manuais ainda não foram implementados. O resultado não
-é diagnóstico agronômico.
+**Situação na M2 (27/10/2026):** o classificador, uma partição de dados livre de
+imagens derivadas e a avaliação com máscaras de referência manuais ainda não
+haviam sido implementados. O resultado daquela etapa não era diagnóstico agronômico.
 
 ### Escopo exigido pela M2: classificação e máscaras manuais
 
@@ -36,8 +40,8 @@ planejadas, não como requisito já cumprido.
 | Reproduzir a segmentação em mais imagens e medir a saída | `src/tomato_pdi/` processa 12 imagens por classe (48 no total) e grava Dice/IoU em `results/m2/segmentacao_metricas.csv`. O alvo é um proxy automático; não é anotação manual. |
 | Avaliar morfologia | Abertura elíptica 3×3 seguida de fechamento 5×5 é comparada com a mesma máscara HSV sem essas operações. Métricas e pergunta estão nas seções 4–5. |
 | Extrair textura, principalmente para estudar requeima e septoriose | `descritores.csv` inclui contraste, homogeneidade e energia GLCM, além de cor e geometria. A capacidade de discriminar classes ainda não foi medida por classificador. |
-| Evitar partições contaminadas por variantes/aumentos | Não existe partição treino/teste na M2. A composição/origem de arquivos homônimos deve ser auditada antes da divisão da M3; não se afirma que os arquivos sejam originais independentes. |
-| Limitação de PlantVillage para fotos de campo | Mantida. A inspeção local encontrou variação de fundo e exemplos com folhas sobrepostas, o que também desafia a hipótese de uma única folha central. A equipe deve confirmar a origem exata dos dados e não inferir generalização a campo. |
+| Evitar partições contaminadas por variantes/aumentos | Na M2 não havia partição treino/teste. A composição/origem de arquivos homônimos ainda não havia sido auditada para aquela etapa; não se afirmou que os arquivos fossem originais independentes. |
+| Limitação de PlantVillage para fotos de campo | A limitação foi registrada na M2. A inspeção local encontrou variação de fundo e exemplos com folhas sobrepostas. A origem exata dos dados não tinha confirmação independente registrada; os resultados não demonstravam generalização a campo. |
 | Caminhos inconsistentes e dificuldade de reprodução | Há CLI com caminhos configuráveis, ambiente descrito no README e saída `results/m2/`. |
 
 A proposta M1 foi mantida quanto às quatro classes e à investigação de cor/textura.
@@ -183,30 +187,30 @@ procedimento, não validação visual de contorno real.
 | Reproduzir a execução do zero, revisar documentação/contribuições e registrar versão | Luiz Gustavo Machado Muller (documentação); João Vitor Schwambach Brasil (reprodução técnica); revisão por ambos | Comandos executáveis, README atualizado, responsabilidades, commit/tag da entrega |
 | Gravar vídeo de aproximadamente 10 minutos, não listado, com participação identificável de todos | Todos | Link acessível no README após conferência |
 
-Esta divisão prevista para a M3 segue os papéis informados para a M2: João assume
-implementação e experimentação; Luiz assume documentação, organização e revisão;
-anotação e vídeo são conjuntos. Ambos devem confirmar a distribuição e definir
-datas no início da etapa, pois o calendário acadêmico ainda não foi informado.
-O vídeo M2 não foi possível de realizar dentro do prazo e será gravado
-posteriormente; o link será adicionado ao README após a publicação como não listado.
+Esta divisão prevista para a M3 reproduzia os papéis declarados na documentação
+da M2: João para implementação e experimentação; Luiz para documentação,
+organização e revisão. O plano registrou anotação e vídeo como tarefas conjuntas,
+sem confirmação individual da distribuição; o calendário acadêmico não constava
+no registro de 27/10/2026. O vídeo M2 não havia sido gravado no prazo; o documento
+registrou a intenção de adicioná-lo posteriormente como não listado.
 
 ## 9. Contribuições, referências e IA
 
-**Contribuições registradas pela equipe para esta revisão:** João Vitor
-Schwambach Brasil — proposta/resposta ao feedback M1 e implementação/execução do
-pipeline M2. Luiz Gustavo Machado Muller — proposta/resposta ao feedback M1,
-relatório, README, organização e revisão/validação. Ambos — revisão conjunta do
-escopo e preparação do vídeo, ainda pendente de gravação. Os integrantes devem
-confirmar que esta atribuição corresponde ao trabalho efetivamente realizado. O
-histórico Git deve ser complementado com registros de dados, experimentos,
-documentação, revisão e apresentação; contagem de commits não mede isoladamente a
-participação.
+**Registro de contribuições da M2 (27/10/2026):** a documentação desta etapa
+atribuía a João Vitor Schwambach Brasil a implementação/execução e a Luiz Gustavo
+Machado Muller a documentação, organização e revisão. Essa atribuição foi uma
+declaração registrada no documento M2, não uma confirmação individual. Na consulta
+ao Git até o commit M3 `dcc6e745`, os commits disponíveis aparecem sob o autor
+João Brasil; nenhum commit foi localizado sob Luiz. A diferença entre o registro de papéis e a
+autoria Git permanece descrita em [`PENDENCIAS_HUMANAS.md`](../PENDENCIAS_HUMANAS.md).
+Contagem de commits, isoladamente, não mede participação.
 
 **Referências:** Hughes & Salathé (2015), Mohanty, Hughes & Salathé (2016) e
 Gonzalez & Woods (2018), listadas em
 [`proposta.md`](proposta.md#11-referências). Origem e licença declaradas do dado
-estão em [`../images/README.md`](../images/README.md) e precisam de revisão final.
+estão em [`../images/README.md`](../images/README.md); na M2, a verificação
+independente da versão local não estava registrada.
 
 **IA generativa:** desenvolvimento assistido por ferramenta integrada ao Copilot
-SDK no VS Code, registrada em [`../AI_USAGE.md`](../AI_USAGE.md). A equipe precisa
-revisar, entender e confirmar o código e o relatório antes da entrega.
+SDK no VS Code, registrada em [`../AI_USAGE.md`](../AI_USAGE.md). O registro não
+individualiza revisões humanas do código ou do relatório.

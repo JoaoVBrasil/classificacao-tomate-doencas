@@ -29,7 +29,8 @@ de cor/textura/lesão) e classificadores clássicos (RF, k-NN, SVM). Não é dia
 | Métricas, matriz de confusão, análise de erros e robustez | Concluído |
 | Ferramenta de anotação e avaliação das máscaras | Disponível (`annotate.py`, `evaluate_masks.py`) |
 | Comparação com 40 máscaras automáticas GrabCut | Concluída (proxy; não é verdade-terreno humana) |
-| Máscaras manuais de referência; teste em fotos de campo | **Pendentes da equipe / não realizados** |
+| Máscaras desenhadas manualmente | Fora do escopo da entrega |
+| Teste em fotos de campo | Não realizado |
 
 ### Resultados no teste (2.126 imagens, semente 42)
 
@@ -53,7 +54,7 @@ Requer Python 3.10+. Dados: ver [`images/README.md`](images/README.md) (não ver
 python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m pip install ".[dev]"
 python -m pytest                                      # 26 testes
-python -m tomato_pdi run-all                          # auditoria + atributos + ablações + avaliação
+python -m tomato_pdi run-all --dataset-dir images/tomato_subset --results-dir results/m3
 python -m tomato_pdi predict "images/tomato_subset/Tomato___Late_blight/image (9).JPG" \
        --results-dir results/m3/somente_folha        # exemplo de classificação
 ```
@@ -66,10 +67,10 @@ estão em `results/m3/`.
 
 ### Anotação manual das máscaras
 
-O anotador manual não cria rótulos automaticamente. A equipe deve desenhar toda a área de folha
-visível (incluindo lesões, nervuras e pecíolo ligado) em 10 imagens de cada classe (40 máscaras);
-verde marca a folha e o botão direito apaga para o fundo. `s` salva e avança, `n` pula, `q`
-encerra e `+`/`-` ajustam o pincel:
+A ferramenta de anotação manual está disponível para trabalho futuro. Ela não cria rótulos
+automaticamente: permite desenhar a área de folha visível (incluindo lesões, nervuras e pecíolo
+ligado) em imagens selecionadas; verde marca a folha e o botão direito apaga para o fundo. `s`
+salva e avança, `n` pula, `q` encerra e `+`/`-` ajustam o pincel:
 
 ```bash
 python annotate.py --dataset-dir images/tomato_subset --output-dir annotations/manual_masks
@@ -80,8 +81,8 @@ python evaluate_masks.py --dataset-dir images/tomato_subset \
 O avaliador compara HSV + abertura/fechamento morfológico com as máscaras humanas e grava métricas
 por imagem em `metricas_por_imagem.csv` e médias por classe/macro em `metricas_resumo.csv`.
 Por padrão exige exatamente 10 máscaras por classe (40 no total); se `--samples-per-class` for
-alterado na anotação, passe o mesmo número em `--expected-per-class` na avaliação. Até que as
-anotações sejam desenhadas e avaliadas pela equipe, não há resultados manuais a reportar.
+alterado na anotação, passe o mesmo número em `--expected-per-class` na avaliação. Esta ferramenta
+é opcional e não foi executada com máscaras humanas nesta entrega.
 
 Para uma comparação automática reproduzível, o projeto também gerou 40 máscaras GrabCut (10 por
 classe, semente 42), em `annotations/grabcut_reference/`. A avaliação de HSV contra esse conjunto
@@ -102,7 +103,7 @@ python evaluate_masks.py --dataset-dir images/tomato_subset \
 src/tomato_pdi/   pipeline.py (M2) · audit.py · features.py · classify.py · __main__.py
 annotate.py · evaluate_masks.py
 tests/            test_pipeline.py (M2) · test_m3.py · test_manual_masks.py (26 testes)
-annotations/      grabcut_reference/ (máscaras automáticas; manual_masks/ aguardando equipe)
+annotations/      grabcut_reference/ (máscaras automáticas; anotação manual para uso futuro)
 generate_grabcut_masks.py  gera referências automáticas (não humanas)
 docs/             relatorio_final.md (M3) · relatorio_m2.md · revisao_m1_plano_m2.md · proposta.md
 results/m2/       resultados da M2          results/m3/   resultados da M3
@@ -117,13 +118,15 @@ AI_USAGE.md       declaração de uso de IA generativa
 - [`docs/proposta.md`](docs/proposta.md): proposta M1.
 - [`images/README.md`](images/README.md): origem, licença e auditoria dos dados.
 - [`AI_USAGE.md`](AI_USAGE.md): uso de IA generativa (M1, M2 e M3).
+- [`CHECKLIST_M3A.md`](CHECKLIST_M3A.md): validação dos itens desta solicitação.
+- [`PENDENCIAS_HUMANAS.md`](PENDENCIAS_HUMANAS.md): informações sem comprovação no Git.
 
 ## Vídeos
 
 - M1: https://youtu.be/BxYLN-WxR5I
 - M2: não gravado no prazo (ver relatório M2).
-- M3: não tratado nesta execução, conforme solicitado.
+- M3-B (vídeo, slides e demonstração): entregues separadamente.
 
 ## Versão de entrega
 
-- Commit/tag M3: **preencher após o push** (`git tag m3-final && git push --tags`).
+- Tag/commit M3-A: **registrados após a publicação da versão final**.

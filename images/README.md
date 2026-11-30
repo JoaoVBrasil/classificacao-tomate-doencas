@@ -35,19 +35,25 @@ descreve o conjunto completo, não esse recorte específico.
 3. Extraia os arquivos localmente para `images/tomato_subset/`, preservando um
    diretório por classe (por exemplo,
    `images/tomato_subset/Tomato___healthy/`).
-4. Execute o pipeline a partir da raiz do projeto:
+4. Para reproduzir a execução M2 a partir da raiz do projeto:
 
    ```bash
-   python -m tomato_pdi --dataset-dir images/tomato_subset --output-dir results/m2
+   python -m tomato_pdi m2 --dataset-dir images/tomato_subset
    ```
 
-Os arquivos do dataset e o arquivo local `images/images.zip` estão excluídos do Git
-por `.gitignore` e não devem ser adicionados ao repositório. A remoção dos arquivos previamente rastreados está
-preparada no índice para o próximo commit; o diretório local foi mantido e não
-será incluído em um clone novo. Commits públicos anteriores não foram reescritos
-e ainda podem conter os dados no histórico. Cada integrante deve obter os dados
-diretamente da fonte e respeitar os termos aplicáveis. A estrutura e os nomes das
-classes podem variar conforme a versão: confira-os antes de executar.
+O subcomando `m2` grava os resultados em `results/m2/`. Para executar o pipeline
+completo M3:
+
+```bash
+python -m tomato_pdi run-all --dataset-dir images/tomato_subset --results-dir results/m3
+```
+
+Na revisão de 30/11/2026, `git ls-files images/` listou somente este README;
+`images/tomato_subset/` e `images/images.zip` não estão rastreados. Ambos são
+excluídos do Git por `.gitignore`. Um clone novo precisa obter os dados
+separadamente. Commits públicos antigos não foram reescritos e podem conter
+arquivos do dataset no histórico. A estrutura e os nomes das classes podem variar
+conforme a versão.
 
 
 ## Quantidade e características
@@ -89,11 +95,11 @@ tomate, mas não provam individualmente o histórico de cada imagem.
 - **Proveniência:** a equipe informa que filtrou a coleção para as imagens de tomate e selecionou a versão `without_augmentation`; a publicação descreve as características da coleção completa.
 
 O `.gitignore` exclui `images/tomato_subset/` para evitar adicionar arquivos de
-dados em novos commits. Os arquivos anteriormente rastreados foram removidos do
-índice Git para o próximo commit; a cópia local foi mantida. O histórico público
-anterior não foi reescrito, então commits antigos ainda podem conter os dados.
-Essa remoção não comprova nem substitui a verificação de licença para a versão
-local.
+dados em novos commits. No estado atual do índice Git, somente este README está versionado em `images/`;
+nem o diretório `images/tomato_subset/` nem `images/images.zip` estão rastreados.
+O histórico público anterior não foi reescrito, então commits antigos ainda podem
+conter dados. Essa situação do índice não comprova nem substitui a verificação de
+licença para uma cópia local.
 
 ## Referências
 

@@ -12,7 +12,7 @@ Durante a M1, a ferramenta foi utilizada principalmente como apoio para organiza
 
 Também foram solicitadas sugestões de referências bibliográficas e auxílio na organização da proposta técnica, incluindo a descrição do problema, objetivos, pipeline preliminar e estrutura do projeto.
 
-O grupo revisou o material produzido e fez as alterações necessárias antes de utilizá-lo no projeto. As decisões finais e o conteúdo entregue são de responsabilidade dos integrantes.
+O registro da M1 não individualiza quais artefatos foram revisados por cada integrante; não se infere confirmação individual a partir do uso da ferramenta.
 
 Nesta etapa, a ferramenta não teve acesso às imagens do dataset e não foi utilizada para executar os experimentos da M1.
 
@@ -44,19 +44,13 @@ A ferramenta não foi responsável pela gravação do vídeo e não definiu as c
 
 ⸻
 
-Responsabilidade dos integrantes
+Registro de responsabilidade
 
-A utilização de inteligência artificial ocorreu como ferramenta de apoio ao desenvolvimento, e não substitui a responsabilidade dos integrantes pelo projeto.
-
-Os integrantes são responsáveis por revisar o código, conferir os resultados, validar as informações apresentadas na documentação e compreender as decisões técnicas utilizadas no trabalho.
-
-Os resultados apresentados no relatório devem corresponder às execuções realizadas no projeto. Informações que dependem de confirmação dos integrantes, como fonte e licença do dataset, contribuições individuais e conteúdo do vídeo, devem ser conferidas pela equipe antes da entrega.
+O uso de IA descrito neste arquivo é apoio ao desenvolvimento. Este registro documenta ferramentas, finalidades, materiais e verificações; não afirma revisão, aprovação ou contribuição individual que não esteja documentada.
 
 Observação sobre o uso de IA
 
-A ferramenta de IA foi utilizada em diferentes etapas do desenvolvimento para auxiliar na programação, documentação, revisão e análise. O código e os textos gerados ou sugeridos pela ferramenta foram incorporados ao projeto somente após revisão pelos integrantes.
-
-A equipe permanece responsável pelo conteúdo final entregue e deve ser capaz de explicar e justificar as decisões técnicas apresentadas no projeto.
+A ferramenta de IA foi utilizada em diferentes etapas do desenvolvimento para auxiliar na programação, documentação, revisão e análise. Este registro não individualiza quem revisou cada código ou texto gerado ou sugerido.
 
 ⸻
 
@@ -67,7 +61,9 @@ Ferramenta utilizada	Claude (Anthropic), via interface de chat (claude.ai), no d
 Data	29/11–30/11/2026
 Link da conversa	Não gerado: a sessão atual fornece apenas um link interno, não um link público de compartilhamento.
 Finalidade	Implementar e executar a etapa M3: auditoria, extração de atributos, comparações controladas de segmentação e pré-processamento, teste de viés de fundo, robustez, testes e documentação; criar as ferramentas de anotação manual e avaliação Dice/IoU.
-Materiais criados ou modificados	src/tomato_pdi/audit.py, features.py, classify.py, __main__.py; annotate.py; generate_grabcut_masks.py; evaluate_masks.py; tests/test_m3.py; tests/test_manual_masks.py; README.md; docs/relatorio_final.md; images/README.md; requirements.txt; pyproject.toml; este arquivo; arquivos de resultados em results/m3/; annotations/grabcut_reference/.
+Materiais criados ou modificados	src/tomato_pdi/audit.py, features.py, classify.py, __main__.py; annotate.py; generate_grabcut_masks.py; evaluate_masks.py; tests/test_m3.py; tests/test_manual_masks.py; README.md; docs/proposta.md; docs/relatorio_final.md; docs/relatorio_m2.md; docs/revisao_m1_plano_m2.md; images/README.md; CHECKLIST_M3A.md; PENDENCIAS_HUMANAS.md; requirements.txt; pyproject.toml; este arquivo; resultados existentes em results/m3/; annotations/grabcut_reference/.
 Como foi verificado	26 testes passam (`PYTHONPATH=src ./.venv/bin/python -m pytest`). As quatro variantes de atributos foram geradas para as 10.628 imagens. `background-check` e `evaluate` foram executados separadamente; `evaluate` gerou a ablação pareada de pré-processamento e os CSVs de robustez; `segmentation-check` gerou a comparação HSV × GrabCut com SVM fixo. O `run-all` iniciado foi interrompido após a extração para evitar a segunda execução de GrabCut por imagem; a verificação de fundo foi otimizada para reutilizar os atributos e executada em seguida. Uma imagem com falha GrabCut foi excluída de todas as comparações de fundo e da comparação de classificação HSV × GrabCut. Foram geradas 40 máscaras automáticas GrabCut para uma avaliação exploratória de HSV contra GrabCut; elas não são anotações humanas. Testes usam imagens sintéticas.
 
-A equipe ainda deve revisar e compreender os resultados e confirmar as contribuições individuais declaradas na documentação da M2. Não foi criado link público de compartilhamento desta conversa; o link interno da sessão não é um link público de entrega. Máscaras humanas não foram desenhadas; os números gerados são apenas concordância entre algoritmos. A ferramenta não gravou o vídeo nem definiu as contribuições individuais.
+Na revisão documental, os testes foram executados novamente (26 passaram); o subcomando M2 processou 48 imagens e `predict` foi executado em uma imagem local. `evaluate` foi reproduzido usando uma cópia temporária dos arquivos de entrada/resultados, sem alterar `results/` no repositório; as métricas reproduzidas incluem F1 macro 0,9487 para o modelo HSV+morfologia sem pré-processamento e 0,9469 com mediana+CLAHE. A sintaxe de `run-all` foi conferida com `--help`, sem executar novamente o pipeline completo.
+
+Não foi criado link público de compartilhamento desta conversa; o link interno da sessão não é um link público de entrega. Não foram produzidas máscaras desenhadas manualmente. Os números gerados medem apenas concordância entre algoritmos. A ferramenta não gravou o vídeo nem definiu as contribuições individuais.

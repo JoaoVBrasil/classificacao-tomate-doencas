@@ -26,8 +26,10 @@ cor e textura) e classificadores clássicos, sem redes profundas.
 | Baseline + comparações controladas (segmentação, atributos, classificador e pré-processamento) | Concluído (seção 6) |
 | Métricas (F1 macro, matriz de confusão), análise de erros, robustez | Concluído (seções 7–8) |
 | Ferramenta para anotação manual e avaliação Dice/IoU | Disponível (`annotate.py`, `evaluate_masks.py`) |
-| Máscaras de referência anotadas à mão | **Aguardando a equipe; não realizado** (ver seção 8, limitação 3) |
+| Máscaras desenhadas manualmente | Fora do escopo desta entrega |
 | Teste em fotos de campo | **Não feito** |
+
+Não foram produzidas máscaras desenhadas manualmente. A qualidade da segmentação foi avaliada indiretamente (efeito na classificação, E1) e por concordância com GrabCut, que não é verdade-terreno humana.
 
 **Mudanças em relação à proposta (M1) e à M2.**
 1. A M2 só calculava atributos. Na M3 entrou o classificador (era o plano).
@@ -71,8 +73,8 @@ cada arquivo.
 
 **Referência (verdade-terreno).** O rótulo da pasta de cada imagem. Para a tarefa de
 classificação isso é uma referência adequada (rótulos do repositório original). Para
-segmentação, a equipe ainda não desenhou máscaras manuais. Há 40 máscaras automáticas
-GrabCut para comparação exploratória, mas elas não são verdade-terreno humana.
+segmentação, não foram produzidas máscaras humanas nesta entrega. Há 40 máscaras
+automáticas GrabCut para comparação exploratória, mas elas não são verdade-terreno humana.
 
 **Auditoria de duplicatas** (`results/m3/auditoria_duplicatas.json`, `inventario.csv`):
 - 14 pares de cópias exatas (mesmo MD5). O dHash de 256 bits encontrou 15 pares com distância
@@ -340,12 +342,12 @@ O modelo permanece frágil a ruído e variações de iluminação; não foi vali
 1. **Atalho de fundo** (7.3): principal ameaça à validade. Pode inflar todos os resultados.
 2. **Vazamento residual por mesma folha** (seção 3): fotos diferentes da mesma folha podem cair
    em dev e teste.
-3. **Máscaras humanas pendentes:** ainda não há Dice/IoU contra anotações feitas por pessoas.
-   `annotate.py` seleciona, com semente 42, 10 imagens de cada classe (40 no total) para a
-   equipe desenhar a folha visível, incluindo lesões, nervuras e pecíolo ligado.
-   `evaluate_masks.py` avalia esse manifesto e grava métricas por imagem e resumo; essa avaliação
-   manual não foi executada.
-   Como comparação exploratória separada, `generate_grabcut_masks.py` gerou 40 referências
+3. **Máscaras manuais fora do escopo desta entrega:** não há Dice/IoU contra anotação humana.
+   `annotate.py` e `evaluate_masks.py` permanecem disponíveis como ferramentas opcionais para
+   trabalho futuro. Não foram produzidas máscaras desenhadas manualmente. A qualidade da
+   segmentação foi avaliada indiretamente (efeito na classificação, E1) e por concordância com
+   GrabCut, que não é verdade-terreno humana. Como comparação exploratória separada,
+   `generate_grabcut_masks.py` gerou 40 referências
    automáticas (10 por classe) com GrabCut e semente 42. HSV+morfologia contra esse proxy obteve
    Dice macro por classe 0,9025 e IoU macro por classe 0,8293 (`annotations/grabcut_reference/`).
    **Esses valores medem concordância entre dois métodos automáticos, não acurácia da máscara,
@@ -369,11 +371,13 @@ são os que mais contribuem. Mediana + CLAHE melhora parte das perturbações, m
 σ=15 permanece em 0,284. O fundo ainda revela a classe, GrabCut não elimina esse atalho e
 não há teste em campo. Portanto, **o resultado vale para este conjunto**, e não para uso real.
 
-Melhorias futuras, em ordem de valor: testar em fotos de outra origem; executar a anotação manual
-estratificada já disponibilizada e medir Dice/IoU; investigar filtros/normalização alternativos
-porque mediana + CLAHE trouxe ganhos parciais; testar estratégias de segmentação e controle de
-fundo além do GrabCut (que ainda mantém F1 alto usando apenas o fundo); obter ID da folha para
-uma divisão sem vazamento.
+Melhorias futuras, em ordem de valor: testar em fotos de outra origem; investigar
+filtros/normalização alternativos porque mediana + CLAHE trouxe ganhos parciais; testar
+estratégias de segmentação e controle de fundo além do GrabCut (que ainda mantém F1 alto usando
+apenas o fundo); obter ID da folha para uma divisão sem vazamento. Máscaras desenhadas
+manualmente e Dice/IoU contra anotação humana ficaram fora do escopo desta entrega; a ferramenta
+está disponível para um trabalho futuro. Nesta entrega, não há Dice/IoU contra anotação humana:
+0,9025/0,8293 é somente concordância entre HSV+morfologia e GrabCut.
 
 ## 10. Evolução M1 → M2 → M3 e tratamento do feedback
 
@@ -381,28 +385,38 @@ uma divisão sem vazamento.
 |---|---|---|
 | M1 | Proposta, histograma HSV e segmentação por limiar em 1 amostra | `docs/proposta.md`, `docs/experiment_*` |
 | M2 | Pipeline executável, 48 imagens, morfologia comparada, atributos de cor/textura/geometria, proxy Dice/IoU | `docs/relatorio_m2.md`, `results/m2/` |
-| M3 | Auditoria de duplicatas, divisão agrupada, classificador, baseline, 4 ablações, robustez, comparação GrabCut/fundo; ferramenta de anotação manual criada, máscaras pendentes da equipe | este relatório, `results/m3/`, `annotate.py`, `evaluate_masks.py` |
+| M3 | Auditoria de duplicatas, divisão agrupada, classificador, baseline, 4 ablações, robustez, comparação GrabCut/fundo; ferramenta de anotação manual criada, sem máscaras humanas (fora do escopo desta entrega) | este relatório, `results/m3/`, `annotate.py`, `evaluate_masks.py` |
 
 Pendências do feedback da M1/M2 e situação: (1) reprodução em mais imagens — **feito** (10.628);
 (2) caminhos consistentes — **feito** (CLI com argumentos); (3) textura e separação
 requeima × septoriose — **feito** (GLCM e classificador; requeima × septoriose continua a
 confusão mais comum, 18+20 erros no teste); (4) divisão sem vazamento de variantes — **feito
 até onde os dados permitem** (grupos por hash); (5) limitação PlantVillage vs. campo —
-**mantida e reforçada** (7.3, 7.4); (6) máscaras manuais — **ferramenta criada; desenho e avaliação ainda não feitos pela equipe**.
+**mantida e reforçada** (7.3, 7.4); (6) máscaras manuais — **fora do escopo desta entrega**;
+a ferramenta permanece disponível para uso futuro.
 
 ## 11. Contribuições dos integrantes e uso de IA generativa
 
-**Contribuições provisórias** (papéis declarados na documentação anterior da M2; sem histórico
-Git local do projeto para verificação independente). *João Vitor Schwambach Brasil:*
-implementação e execução dos experimentos. *Luiz Gustavo Machado Muller:* documentação,
-organização do repositório e revisão dos resultados. Ambos precisam confirmar ou corrigir esta
-declaração antes de entregar. O vídeo está fora do escopo desta execução.
+**Evidência do histórico Git até o commit M3 `dcc6e745` (30/11/2026).**
+`git shortlog -sne --all` nesse estado registra 28 commits sob o autor Git
+`Joao Brasil <joaovitorsbrasil11@gmail.com>`, entre 31/08/2026 e 30/11/2026.
+A tabela considera também os tipos de arquivos, datas e commits relevantes; a
+contagem, isoladamente, não mede participação. Os commits desta revisão são
+posteriores a esse recorte e não são usados para atribuir contribuições históricas.
+
+| Integrante | Evidência rastreável no Git | O que o histórico permite afirmar |
+|---|---|---|
+| João Vitor Schwambach Brasil | O histórico sob `Joao Brasil` inclui o código e a documentação do histograma/segmentação HSV na M1 ([segmentação HSV, 01/09/2026](https://github.com/JoaoVBrasil/classificacao-tomate-doencas/commit/8a8fc228)), o pipeline, testes e relatório M2 ([M2, 27/10/2026](https://github.com/JoaoVBrasil/classificacao-tomate-doencas/commit/bcecac15)) e os módulos `audit.py`, `features.py`, `classify.py`, testes, resultados e relatório M3 ([M3, 30/11/2026](https://github.com/JoaoVBrasil/classificacao-tomate-doencas/commit/dcc6e745)). | Os commits sustentam atribuição Git de implementação e experimentos; também atribuem commits de documentação a esse autor. O histórico não comprova trabalho não commitado nem revisão individual. |
+| Luiz Gustavo Machado Muller | `git log --all --author="Luiz"` até `dcc6e745` não retorna commits; nenhum arquivo nesse histórico está atribuído a esse autor. | A documentação M2 declarava documentação, organização e revisão como papéis de Luiz, mas o histórico disponível não sustenta essa atribuição. A confirmação de trabalho não registrado no Git permanece em [`PENDENCIAS_HUMANAS.md`](../PENDENCIAS_HUMANAS.md). |
+
+O nome de autor do Git é evidência de autoria dos commits, não confirmação independente das
+contribuições de cada pessoa. A M3-B (vídeo, slides e demonstração) foi informada como entregue
+separadamente; não há link de vídeo registrado neste repositório.
 
 **IA generativa:** detalhada em [`../AI_USAGE.md`](../AI_USAGE.md) (registro M3). Em resumo:
 Claude (Anthropic, chat) apoiou o desenvolvimento e a documentação da M3; o Copilot SDK
-no VS Code foi usado nesta revisão para criar as ferramentas de anotação/avaliação de
-máscaras e executar os experimentos. A equipe deve revisar os resultados e ser capaz de
-explicar cada etapa.
+no VS Code foi usado nesta revisão para as ferramentas de anotação/avaliação de máscaras e os
+experimentos documentados. O registro de uso não atribui confirmação ou revisão individual.
 
 ## 12. Reprodução
 
@@ -411,10 +425,13 @@ python3 -m venv .venv && source .venv/bin/activate
 python -m pip install ".[dev]"
 # dados: obter conforme images/README.md em images/tomato_subset/<classe>/
 python -m pytest                      # 26 testes
-python -m tomato_pdi run-all          # auditoria + atributos + background-check + avaliações
+python -m tomato_pdi run-all --dataset-dir images/tomato_subset --results-dir results/m3
+# avaliação direta após `features`; run-all já inclui esta etapa
+python -m tomato_pdi evaluate --dataset-dir images/tomato_subset --results-dir results/m3
 python -m tomato_pdi segmentation-check
 python -m tomato_pdi predict "images/tomato_subset/Tomato___Late_blight/image (9).JPG" \
        --results-dir results/m3/somente_folha
+# opcionais, não executados nesta entrega: anotação e avaliação com máscaras humanas
 python annotate.py --dataset-dir images/tomato_subset --output-dir annotations/manual_masks
 python evaluate_masks.py --dataset-dir images/tomato_subset \
        --annotations-dir annotations/manual_masks

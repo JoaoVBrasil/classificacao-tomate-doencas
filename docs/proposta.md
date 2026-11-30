@@ -1,10 +1,12 @@
 # Proposta Técnica — Revisada para M2
 
-> **Estado em 27/10/2026:** a proposta da M1 foi mantida quanto às quatro classes
+> **Estado na M1 (histórico); ver [`relatorio_final.md`](relatorio_final.md) para o estado final.**
+> **Situação registrada na M2 (27/10/2026):** a proposta da M1 foi mantida quanto às quatro classes
 > e ao foco em cor/textura. A implementação M2 já processa imagens, segmenta por
 > HSV, compara morfologia, calcula descritores e grava resultados. A classificação
-> e a avaliação com máscaras manuais continuam para a M3. O relatório com evidências
-> e limitações está em [`relatorio_m2.md`](relatorio_m2.md).
+> e a avaliação com máscaras manuais estavam planejadas para a M3 naquela etapa.
+> O relatório histórico com evidências e limitações está em
+> [`relatorio_m2.md`](relatorio_m2.md).
 
 ## 1. Problema
 
@@ -20,8 +22,9 @@ Evitamos deliberadamente uma formulação genérica como "usar IA para reconhece
 Essa condição é a hipótese de escopo inicial, não uma propriedade garantida de
 todos os arquivos locais: a inspeção M2 encontrou variação de fundo e exemplos
 com folhas sobrepostas. Ver [`relatorio_m2.md`](relatorio_m2.md) e
-[`../images/README.md`](../images/README.md); a equipe deve confirmar a origem
-exata e revisar a adequação do recorte.
+[`../images/README.md`](../images/README.md). A origem exata e a adequação do
+recorte local não foram verificadas independentemente nesta proposta; ver
+[`../PENDENCIAS_HUMANAS.md`](../PENDENCIAS_HUMANAS.md).
 
 ### Por que estas 4 classes
 
@@ -112,7 +115,7 @@ Para cada etapa, finalidade, técnicas cogitadas e dúvidas em aberto:
 | Etapa | Finalidade | Técnica(s) inicialmente consideradas | Entrada | Saída | Principais dúvidas em aberto |
 |---|---|---|---|---|---|
 | Pré-processamento | Padronizar imagens antes das etapas seguintes | Redimensionamento; correção de iluminação (ex.: CLAHE); redução de ruído (filtro Gaussiano) | Imagem RGB original | Imagem RGB padronizada | Quanto essa padronização realmente ajuda, já que o PlantVillage tem fundo/iluminação controlados — precisa ser testado |
-| Segmentação folha/fundo | Isolar a folha para que características extraídas a seguir não sejam afetadas pelo fundo | Limiarização em HSV (fundo costuma ser claro/homogêneo); método de Otsu; GrabCut (OpenCV) como alternativa mais robusta | Imagem padronizada | Máscara binária + folha segmentada | Limiarização em HSV já testada em 1 imagem por classe (ver Seção 8.2) — funcionou bem para 3 das 4 classes, mas falhou parcialmente em vira-cabeça-amarelo; Otsu e GrabCut ainda não testados |
+| Segmentação folha/fundo | Isolar a folha para que características extraídas a seguir não sejam afetadas pelo fundo | Limiarização em HSV (fundo costuma ser claro/homogêneo); método de Otsu; GrabCut (OpenCV) como alternativa mais robusta | Imagem padronizada | Máscara binária + folha segmentada | **Estado na M1 (histórico); ver [relatorio_final.md](relatorio_final.md) para o estado final:** limiarização HSV testada em 1 imagem por classe; Otsu e GrabCut ainda não testados naquela etapa |
 | Extração de características | Resumir a folha segmentada em um vetor numérico que capture cor e textura das lesões | Histograma de cor em HSV; GLCM (contraste, homogeneidade, energia) para textura; possível combinação dos dois | Folha segmentada | Vetor de características | Quais descritores realmente discriminam as 4 classes escolhidas — é o cerne da investigação de viabilidade (Seção 8) |
 | Classificação | Atribuir uma das 4 classes ao vetor de características | k-NN (baseline simples); SVM; Random Forest | Vetor de características | Classe prevista (+ confiança, se aplicável) | Qual classificador funciona melhor com poucos dados; quantas imagens por classe bastam para um baseline razoável |
 
@@ -147,8 +150,9 @@ Na M1, foram realizados experimentos preliminares com histograma de cor em HSV e
 segmentação por limiarização em HSV. Na M2, o limiar HSV e a maior componente
 conectada foram transformados em módulo executável; abertura 3×3 e fechamento 5×5
 foram comparados com ausência de morfologia. O protocolo, as medidas preliminares e
-as limitações estão em [`relatorio_m2.md`](relatorio_m2.md). Otsu, GrabCut e a
-classificação permanecem não implementados.
+as limitações estão em [`relatorio_m2.md`](relatorio_m2.md). **Estado na M1
+(histórico): Otsu, GrabCut e classificação ainda não estavam implementados; ver
+[`relatorio_final.md`](relatorio_final.md) para o estado final.**
 
 ---
 
@@ -169,9 +173,10 @@ flowchart LR
     A --> B --> C --> D
 ```
 
-O pacote `src/tomato_pdi/` implementa o fluxo parcial M2. Os arquivos CSV, resumo e
-figuras são reproduzidos em `results/m2/` pelo comando descrito no README. O
-classificador e as máscaras de referência manuais são etapas pendentes.
+O pacote `src/tomato_pdi/` implementava o fluxo parcial M2. Os arquivos CSV, resumo e
+figuras eram reproduzidos em `results/m2/`. **Estado na M1 (histórico): o classificador
+e as máscaras de referência manuais não estavam implementados; ver
+[`relatorio_final.md`](relatorio_final.md) para o estado final.**
 
 ---
 
