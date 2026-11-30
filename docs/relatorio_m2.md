@@ -46,14 +46,15 @@ que o pipeline de classificação esteja pronto.
 
 ## 3. Dados e protocolo
 
-O documento da equipe identifica os dados locais como PlantVillage, versão
-`without_augmentation`, obtidos no registro Mendeley Data indicado em
-[`../images/README.md`](../images/README.md), com licença declarada CC0. Essa
-informação é uma declaração anterior da equipe e deve ser reconfirmada contra a
-versão realmente utilizada antes da publicação. A amostra de imagens inspecionada
-tem 256×256 pixels e mostra fundos variados; algumas imagens contêm mais de uma
-folha. O relatório não presume que todo o conjunto seja uma única folha em fundo
-homogêneo.
+À época da M2, a equipe identificou os dados locais como o subconjunto
+`without_augmentation` de PlantVillage obtido do registro Mendeley indicado em
+[`../images/README.md`](../images/README.md). A equipe confirma que filtrou a
+coleção para as 10 classes de tomate (18.160 imagens); a M3 utiliza quatro delas.
+O registro declara CC0 e descreve a coleção completa como 61.486 imagens em 39
+classes, com aumentos de dados. A seleção local `without_augmentation` é a
+proveniência informada pela equipe. A amostra inspecionada tem 256×256 pixels e
+mostra fundos variados; algumas imagens contêm mais de uma folha. O relatório não
+presume que todo o conjunto seja uma única folha em fundo homogêneo.
 
 | Classe | Imagens encontradas localmente | Imagens do experimento |
 |---|---:|---:|

@@ -57,3 +57,17 @@ Observação sobre o uso de IA
 A ferramenta de IA foi utilizada em diferentes etapas do desenvolvimento para auxiliar na programação, documentação, revisão e análise. O código e os textos gerados ou sugeridos pela ferramenta foram incorporados ao projeto somente após revisão pelos integrantes.
 
 A equipe permanece responsável pelo conteúdo final entregue e deve ser capaz de explicar e justificar as decisões técnicas apresentadas no projeto.
+
+⸻
+
+Registro de uso na M3
+
+Item	Descrição
+Ferramenta utilizada	Claude (Anthropic), via interface de chat (claude.ai), no desenvolvimento M3 anterior; Copilot SDK no VS Code, nas ferramentas e experimentos de 29–30/11/2026
+Data	29/11–30/11/2026
+Link da conversa	Não gerado: a sessão atual fornece apenas um link interno, não um link público de compartilhamento.
+Finalidade	Implementar e executar a etapa M3: auditoria, extração de atributos, comparações controladas de segmentação e pré-processamento, teste de viés de fundo, robustez, testes e documentação; criar as ferramentas de anotação manual e avaliação Dice/IoU.
+Materiais criados ou modificados	src/tomato_pdi/audit.py, features.py, classify.py, __main__.py; annotate.py; generate_grabcut_masks.py; evaluate_masks.py; tests/test_m3.py; tests/test_manual_masks.py; README.md; docs/relatorio_final.md; images/README.md; requirements.txt; pyproject.toml; este arquivo; arquivos de resultados em results/m3/; annotations/grabcut_reference/.
+Como foi verificado	26 testes passam (`PYTHONPATH=src ./.venv/bin/python -m pytest`). As quatro variantes de atributos foram geradas para as 10.628 imagens. `background-check` e `evaluate` foram executados separadamente; `evaluate` gerou a ablação pareada de pré-processamento e os CSVs de robustez; `segmentation-check` gerou a comparação HSV × GrabCut com SVM fixo. O `run-all` iniciado foi interrompido após a extração para evitar a segunda execução de GrabCut por imagem; a verificação de fundo foi otimizada para reutilizar os atributos e executada em seguida. Uma imagem com falha GrabCut foi excluída de todas as comparações de fundo e da comparação de classificação HSV × GrabCut. Foram geradas 40 máscaras automáticas GrabCut para uma avaliação exploratória de HSV contra GrabCut; elas não são anotações humanas. Testes usam imagens sintéticas.
+
+A equipe ainda deve revisar e compreender os resultados e confirmar as contribuições individuais declaradas na documentação da M2. Não foi criado link público de compartilhamento desta conversa; o link interno da sessão não é um link público de entrega. Máscaras humanas não foram desenhadas; os números gerados são apenas concordância entre algoritmos. A ferramenta não gravou o vídeo nem definiu as contribuições individuais.

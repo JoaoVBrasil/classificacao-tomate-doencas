@@ -1,6 +1,6 @@
-# Classificação de doenças em folhas de tomate
+# Classificação de doenças em folhas de tomate (cor e textura)
 
-**Projeto Aplicado Longitudinal — Processamento Digital de Imagens — M2**
+**Projeto Aplicado Longitudinal — Processamento de Imagens 2026-02 — M3 (versão final)**
 **Grupo 14**
 
 ## Equipe
@@ -12,139 +12,118 @@
 
 ## Problema e objetivo
 
-O projeto investiga a análise de imagens de folhas de tomate para distinguir quatro
-classes: saudável, requeima, septoriose e Tomato Yellow Leaf Curl Virus. O objetivo
-final é combinar cor e textura em um classificador clássico. Nesta M2, o fluxo
-executável cobre leitura, segmentação HSV, morfologia, análise de componentes,
-extração de atributos e avaliação preliminar da máscara. A classificação e uma
-referência manual de segmentação permanecem para a M3.
+Classificar a foto de uma folha de tomateiro em 4 classes — saudável, requeima, septoriose e
+vírus do vira-cabeça-amarelo (TYLCV) — com PDI clássico (segmentação HSV, morfologia, atributos
+de cor/textura/lesão) e classificadores clássicos (RF, k-NN, SVM). Não é diagnóstico agronômico.
 
-O resultado não substitui diagnóstico agronômico. As condições de captura e a
-representatividade das imagens limitam qualquer generalização para lavouras.
+- **Entrada:** imagem JPG/PNG de uma folha (PlantVillage, 256×256).
+- **Saída:** classe prevista (`python -m tomato_pdi predict`).
 
-## Estado da implementação
+## Estágio atual: M3 concluída
 
-| Etapa | Estado |
+| Item | Estado |
 |---|---|
-| Leitura das imagens e seleção determinística por classe | Implementado |
-| Máscara inicial por limiar HSV e maior componente conectado | Implementado |
-| Abertura 3×3 e fechamento 5×5 | Implementado e comparado com a máscara sem morfologia |
-| Área, perímetro, circularidade, médias HSV/Lab e GLCM | Implementado; CSV reproduzível |
-| Métricas Dice/IoU | Calculadas contra proxy automático, não contra anotação manual |
-| Classificador e avaliação em treino/validação/teste | Planejado para M3 |
-| Máscaras anotadas manualmente e validação independente | Planejado para M3 |
+| Fluxo imagem → classe | Concluído |
+| Auditoria de duplicatas e divisão agrupada (dev 8.502 / teste 2.126) | Concluído |
+| Baseline (M2) + comparações de segmentação, atributos, classificador e pré-processamento | Concluído |
+| Métricas, matriz de confusão, análise de erros e robustez | Concluído |
+| Ferramenta de anotação e avaliação das máscaras | Disponível (`annotate.py`, `evaluate_masks.py`) |
+| Comparação com 40 máscaras automáticas GrabCut | Concluída (proxy; não é verdade-terreno humana) |
+| Máscaras manuais de referência; teste em fotos de campo | **Pendentes da equipe / não realizados** |
 
-## Dados
+### Resultados no teste (2.126 imagens, semente 42)
 
-Na cópia local usada para gerar os resultados, havia imagens organizadas em dez
-diretórios de classes de tomate. As quatro classes do escopo somavam 10.628
-imagens: 1.591 saudáveis, 1.909 requeima, 1.771 septoriose e 5.357 Yellow Leaf
-Curl Virus. O experimento M2 usa as primeiras 12 imagens em ordenação numérica de
-cada classe (48 imagens), sem treinamento de modelo. Os arquivos não são incluídos
-no índice Git atual; cada integrante deve obtê-los conforme
-[`images/README.md`](images/README.md).
+| Modelo | F1 macro | Acurácia |
+|---|---:|---:|
+| Classe majoritária | 0,168 | 0,504 |
+| Baseline M2 (HSV+morfologia, atributos M2, RF) | 0,900 | 0,921 |
+| **Final somente folha** (SVM, 23 atributos) | **0,949** | 0,958 |
+| Final completo (imagem inteira) — *inflado pelo fundo* | 0,981 | 0,982 |
 
-A origem e licença informadas pelo grupo estão em [`images/README.md`](images/README.md).
-O relatório registra também o que foi possível observar na amostra local e as
-limitações de representatividade. **Não adicione nem publique novos arquivos do
-dataset**; siga as instruções de obtenção e licenciamento descritas naquele
-documento. A remoção dos arquivos do índice Git está preparada para o próximo
-commit; commits públicos anteriores não foram reescritos e podem continuar contendo
-os dados no histórico.
+**Ressalvas importantes (detalhes em [`docs/relatorio_final.md`](docs/relatorio_final.md)):**
+só a cor dos 4 cantos já dá F1 0,935 em validação; o fundo fora da máscara GrabCut ainda dá
+0,891. Mediana + CLAHE melhora o F1 sob ruído gaussiano σ=15 de 0,109 para 0,284 e sob brilho
++30% de 0,795 para 0,851, mas não torna o modelo robusto. Não há teste em campo.
 
 ## Instalação e execução
 
-Requer Python 3.10 ou superior. A partir da raiz:
+Requer Python 3.10+. Dados: ver [`images/README.md`](images/README.md) (não versionados).
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m pip install ".[dev]"
-python -m tomato_pdi --samples-per-class 12
+python -m pytest                                      # 26 testes
+python -m tomato_pdi run-all                          # auditoria + atributos + ablações + avaliação
+python -m tomato_pdi predict "images/tomato_subset/Tomato___Late_blight/image (9).JPG" \
+       --results-dir results/m3/somente_folha        # exemplo de classificação
 ```
 
-O dataset deve estar em `images/tomato_subset/<nome-da-classe>/`. Reinstale o
-pacote com `python -m pip install ".[dev]"` depois de alterar o código. Para
-escolher outro diretório ou gerar uma amostra maior:
+Passos separados: `audit`, `features`, `evaluate`, `background-check`, `segmentation-check`,
+`preprocessing-check`, `predict`, `m2` (`m2` reproduz o experimento da M2). Os modelos
+treinados estão em `results/m3/modelo_final.joblib`
+e `results/m3/somente_folha/modelo_final.joblib`, e os CSVs/figuras de todos os números do relatório
+estão em `results/m3/`.
+
+### Anotação manual das máscaras
+
+O anotador manual não cria rótulos automaticamente. A equipe deve desenhar toda a área de folha
+visível (incluindo lesões, nervuras e pecíolo ligado) em 10 imagens de cada classe (40 máscaras);
+verde marca a folha e o botão direito apaga para o fundo. `s` salva e avança, `n` pula, `q`
+encerra e `+`/`-` ajustam o pincel:
 
 ```bash
-python -m tomato_pdi \
-  --dataset-dir images/tomato_subset \
-  --output-dir results/m2 \
-  --samples-per-class 12
+python annotate.py --dataset-dir images/tomato_subset --output-dir annotations/manual_masks
+python evaluate_masks.py --dataset-dir images/tomato_subset \
+       --annotations-dir annotations/manual_masks
 ```
 
-Saídas produzidas em `results/m2/`:
+O avaliador compara HSV + abertura/fechamento morfológico com as máscaras humanas e grava métricas
+por imagem em `metricas_por_imagem.csv` e médias por classe/macro em `metricas_resumo.csv`.
+Por padrão exige exatamente 10 máscaras por classe (40 no total); se `--samples-per-class` for
+alterado na anotação, passe o mesmo número em `--expected-per-class` na avaliação. Até que as
+anotações sejam desenhadas e avaliadas pela equipe, não há resultados manuais a reportar.
 
-- `segmentacao_metricas.csv`: Dice e IoU por imagem, com/sem morfologia;
-- `descritores.csv`: região e atributos de cor/textura por imagem;
-- `resumo.json`: médias e protocolo da execução;
-- `comparacao_morfologia.png`: comparação das métricas;
-- `mascaras_exemplo.png`: maior e menor concordância observadas.
-
-O menor Dice/IoU reflete concordância com uma referência automática provisória,
-estimada pela diferença de cor em relação aos quatro cantos da imagem. Ela **não é
-uma anotação de verdade-terreno**; os números são evidência preliminar e precisam
-ser confirmados com máscaras revisadas manualmente.
-
-Para executar os testes unitários:
+Para uma comparação automática reproduzível, o projeto também gerou 40 máscaras GrabCut (10 por
+classe, semente 42), em `annotations/grabcut_reference/`. A avaliação de HSV contra esse conjunto
+resultou em Dice macro por classe **0,9025** e IoU macro por classe **0,8293**. Isso mede somente
+concordância entre dois algoritmos; as máscaras são identificadas no manifesto como
+`grabcut_automatico` e não substituem referência desenhada por pessoas. Para regenerar e avaliar:
 
 ```bash
-python -m pytest
+python generate_grabcut_masks.py --dataset-dir images/tomato_subset \
+       --output-dir annotations/grabcut_reference
+python evaluate_masks.py --dataset-dir images/tomato_subset \
+       --annotations-dir annotations/grabcut_reference
 ```
-
-## Experimento M2 reproduzido
-
-Pergunta: a abertura e o fechamento morfológicos alteram a concordância da máscara
-HSV com o proxy de fundo? A única variável entre as duas configurações é a
-morfologia. As 48 imagens (12 por classe) e o cálculo da referência são iguais.
-
-Na execução registrada em [`results/m2/resumo.json`](results/m2/resumo.json), a
-média de Dice passou de **0,8723** sem morfologia para **0,8786** com abertura
-3×3 + fechamento 5×5; o IoU médio passou de **0,7930** para **0,8030**. A melhora
-é pequena e não demonstra qualidade real de segmentação porque a referência é
-automática. A figura compara as configurações; `mascaras_exemplo.png` mostra um
-caso de maior concordância e um de menor concordância, incluindo a falha do proxy
-em imagens com fundo heterogêneo ou múltiplas folhas.
-
-![Comparação de métricas da morfologia](results/m2/comparacao_morfologia.png)
-
-![Exemplos de máscaras e limitações](results/m2/mascaras_exemplo.png)
 
 ## Organização
 
 ```text
-src/tomato_pdi/          Pipeline e experimento reproduzível
-tests/                   Testes unitários
-docs/                    Proposta, relatório M2 e experimentos anteriores
-images/                  Instruções e dados locais do projeto
-results/m2/              CSVs, resumo e figuras gerados
-AI_USAGE.md              Declaração de uso de IA generativa
+src/tomato_pdi/   pipeline.py (M2) · audit.py · features.py · classify.py · __main__.py
+annotate.py · evaluate_masks.py
+tests/            test_pipeline.py (M2) · test_m3.py · test_manual_masks.py (26 testes)
+annotations/      grabcut_reference/ (máscaras automáticas; manual_masks/ aguardando equipe)
+generate_grabcut_masks.py  gera referências automáticas (não humanas)
+docs/             relatorio_final.md (M3) · relatorio_m2.md · revisao_m1_plano_m2.md · proposta.md
+results/m2/       resultados da M2          results/m3/   resultados da M3
+images/           instruções de dados (dataset local, ignorado pelo Git)
+AI_USAGE.md       declaração de uso de IA generativa
 ```
 
-## Evolução, relatório e referências
+## Documentação
 
-- [`docs/proposta.md`](docs/proposta.md): proposta e estado atualizados.
-- [`docs/revisao_m1_plano_m2.md`](docs/revisao_m1_plano_m2.md): feedback da M1 e
-  revisão/plano da equipe; responsáveis e contribuições foram preenchidos conforme
-  divisão informada pelo grupo. A nota registrada no diário ainda requer consulta.
-- [`docs/relatorio_m2.md`](docs/relatorio_m2.md): protocolo, resultados, análise,
-  limitações e plano M3.
-- [`images/README.md`](images/README.md): origem declarada e condições dos dados.
-- [`AI_USAGE.md`](AI_USAGE.md): registro das ferramentas e materiais apoiados por IA.
+- [`docs/relatorio_final.md`](docs/relatorio_final.md): relatório final (M3-A).
+- [`docs/relatorio_m2.md`](docs/relatorio_m2.md) e [`docs/revisao_m1_plano_m2.md`](docs/revisao_m1_plano_m2.md): M2 e feedback da M1.
+- [`docs/proposta.md`](docs/proposta.md): proposta M1.
+- [`images/README.md`](images/README.md): origem, licença e auditoria dos dados.
+- [`AI_USAGE.md`](AI_USAGE.md): uso de IA generativa (M1, M2 e M3).
 
-As referências bibliográficas e condições de uso do conjunto estão em
-[`docs/proposta.md`](docs/proposta.md#11-referências) e
-[`images/README.md`](images/README.md).
+## Vídeos
 
-## Vídeo M2
+- M1: https://youtu.be/BxYLN-WxR5I
+- M2: não gravado no prazo (ver relatório M2).
+- M3: não tratado nesta execução, conforme solicitado.
 
-**O vídeo não foi possível de realizar dentro do prazo e será gravado posteriormente.**
-Depois da gravação, incluir aqui o link não listado. O vídeo deverá contar com
-participação identificável dos dois integrantes e apresentar a evolução, os dados,
-a execução, as máscaras, a comparação, as limitações e o plano M3.
+## Versão de entrega
 
-## Identificação da versão de entrega
-
-- Commit/tag M2: **preencher após revisão final e criação da versão de entrega**.
-- Data da entrega: **confirmar com a disciplina**.
+- Commit/tag M3: **preencher após o push** (`git tag m3-final && git push --tags`).

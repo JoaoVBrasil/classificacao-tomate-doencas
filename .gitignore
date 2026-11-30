@@ -7,3 +7,4 @@ __pycache__/
 build/
 # Dataset local - não versionar
 images/tomato_subset/
+images/images.zip

@@ -1,0 +1,18 @@
+{
+  "imagens": 10628,
+  "grupos": 10613,
+  "dhash_bits": 256,
+  "max_hamming_dhash": 24,
+  "pares_copia_exata_md5": 14,
+  "pares_quase_duplicados_dhash": 15,
+  "pares_quase_duplicados_entre_classes_diferentes": 0,
+  "grupos_com_mais_de_uma_imagem": 15,
+  "imagens_em_grupos_com_mais_de_uma_imagem": 30,
+  "maior_grupo": 2,
+  "por_classe": {
+    "Tomato___healthy": 1591,
+    "Tomato___Late_blight": 1909,
+    "Tomato___Septoria_leaf_spot": 1771,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357
+  }
+}

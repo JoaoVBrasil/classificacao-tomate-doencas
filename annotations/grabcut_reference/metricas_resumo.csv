@@ -1,0 +1,6 @@
+classe,origem_referencia,n_imagens,dice_medio,iou_medio
+Tomato___healthy,grabcut_automatico,10,0.9332499077010429,0.8792075540975478
+Tomato___Late_blight,grabcut_automatico,10,0.8364232899422218,0.7296009554821472
+Tomato___Septoria_leaf_spot,grabcut_automatico,10,0.9334254363746914,0.8764590197103235
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,grabcut_automatico,10,0.9070718759540479,0.8318360976193426
+macro_classes,grabcut_automatico,40,0.9025426274930011,0.8292759067273403

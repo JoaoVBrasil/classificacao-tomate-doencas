@@ -91,7 +91,7 @@ Detalhes completos (origem, licença, contagens, instruções de acesso) em [`..
 - Dataset: **PlantVillage** (Hughes & Salathé, 2015) [1], subconjunto de tomate.
 - Aproximadamente 54 mil imagens no dataset completo (38 classes, 14 culturas); o subconjunto de tomate tem 10 classes, com contagem de imagens que varia (~14 a 18 mil) conforme o espelho/versão consultado.
 - No checkout local, as quatro pastas selecionadas contêm 10.628 imagens; a amostra M2 de 48 imagens mostra variação de fundo e alguns exemplos com folhas sobrepostas. Contagem, protocolo e ressalvas estão em [`../images/README.md`](../images/README.md) e [`relatorio_m2.md`](relatorio_m2.md).
-- Licença original: CC0 (domínio público) — **(https://data.mendeley.com/datasets/tywbtsjrjv/1)**
+- O registro Mendeley citado declara CC0 1.0. A equipe informa que filtrou a coleção para o subconjunto de tomate e selecionou `without_augmentation`; ver contagens e protocolo em [`../images/README.md`](../images/README.md).
 
 
 ---
@@ -242,7 +242,7 @@ Ver [`../AI_USAGE.md`](../AI_USAGE.md) para o registro completo, conforme exigid
 
 ## 11. Referências
 
-[1] HUGHES, D. P.; SALATHÉ, M. *An open access repository of images on plant health to enable the development of mobile disease diagnostics through machine learning and crowdsourcing.* arXiv:1511.08060, 2015.
+[1] HUGHES, D. P.; SALATHÉ, M. *An open access repository of images on plant health to enable the development of mobile disease diagnostics.* arXiv:1511.08060, 2015.
 
 [2] MOHANTY, S. P.; HUGHES, D. P.; SALATHÉ, M. *Using Deep Learning for Image-Based Plant Disease Detection.* Frontiers in Plant Science, v. 7, art. 1419, 2016.
 

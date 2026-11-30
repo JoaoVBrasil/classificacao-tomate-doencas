@@ -1,20 +1,23 @@
 [project]
 name = "classificacao-doencas-tomate"
-version = "0.2.0"
-description = "Pipeline reproduzivel de segmentacao e descritores de folhas de tomate - Etapa M2"
+version = "0.3.0"
+description = "Pipeline reproduzivel de segmentacao e descritores de folhas de tomate - Etapas M2 e M3 (classificacao)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "opencv-python>=4.8",
     "numpy>=1.24",
     "matplotlib>=3.7",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest"]
 
 [project.scripts]
-tomato-pdi = "tomato_pdi.experiment:main"
+tomato-pdi = "tomato_pdi.__main__:main"
 
 [build-system]
 requires = ["setuptools>=68"]

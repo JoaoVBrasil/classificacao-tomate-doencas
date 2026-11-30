@@ -1,0 +1,4 @@
+modelo,f1_macro,acuracia
+Dummy (classe majoritária),0.16760475297060662,0.504233301975541
+"Baseline M2 (HSV+morfologia, atributos M2, RF)",0.8996213574308979,0.9205079962370649
+"Final (hsv_morfologia, geometria+cor_media+textura_glcm+cor_hist+lesao, svm)",0.9486680396373691,0.9576669802445907

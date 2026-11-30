@@ -1,0 +1,268 @@
+{
+  "semente": 42,
+  "divisao": {
+    "dev_imagens": 8502,
+    "teste_imagens": 2126,
+    "dev_por_classe": {
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 4285,
+      "Tomato___Late_blight": 1527,
+      "Tomato___Septoria_leaf_spot": 1417,
+      "Tomato___healthy": 1273
+    },
+    "teste_por_classe": {
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1072,
+      "Tomato___Late_blight": 382,
+      "Tomato___Septoria_leaf_spot": 354,
+      "Tomato___healthy": 318
+    },
+    "grupos_em_comum_dev_teste": 0
+  },
+  "baseline_dummy_cv": {
+    "f1_macro_media": 0.16755298964684168,
+    "f1_macro_desvio": 3.209409833535519e-05,
+    "acuracia_media": 0.5039991008749178,
+    "f1_por_fold": [
+      0.1675,
+      0.1675,
+      0.1676,
+      0.1676,
+      0.1676
+    ]
+  },
+  "segmentacao_fixada_manualmente": "hsv_morfologia",
+  "decisoes": {
+    "segmentacao": "hsv_morfologia",
+    "grupos_de_atributos": [
+      "geometria",
+      "cor_media",
+      "textura_glcm",
+      "cor_hist",
+      "lesao"
+    ],
+    "classificador": "svm",
+    "hiperparametros": {
+      "C": 100,
+      "gamma": "scale"
+    },
+    "validacao_f1_macro": 0.9495068900650535
+  },
+  "teste": {
+    "dummy_classe_majoritaria": {
+      "f1_macro": 0.16760475297060662,
+      "f1_macro_ic95_bootstrap": [
+        0.16286076752299397,
+        0.1722196090184569
+      ],
+      "acuracia": 0.504233301975541,
+      "por_classe": {
+        "Saudável": {
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "suporte": 318
+        },
+        "Requeima": {
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "suporte": 382
+        },
+        "Septoriose": {
+          "precisao": 0.0,
+          "revocacao": 0.0,
+          "f1": 0.0,
+          "suporte": 354
+        },
+        "TYLCV": {
+          "precisao": 0.504233301975541,
+          "revocacao": 1.0,
+          "f1": 0.6704190118824265,
+          "suporte": 1072
+        }
+      },
+      "matriz_confusao": [
+        [
+          0,
+          0,
+          0,
+          318
+        ],
+        [
+          0,
+          0,
+          0,
+          382
+        ],
+        [
+          0,
+          0,
+          0,
+          354
+        ],
+        [
+          0,
+          0,
+          0,
+          1072
+        ]
+      ]
+    },
+    "baseline_M2_RF": {
+      "f1_macro": 0.8996213574308979,
+      "f1_macro_ic95_bootstrap": [
+        0.8850126583091459,
+        0.9132944093608238
+      ],
+      "acuracia": 0.9205079962370649,
+      "por_classe": {
+        "Saudável": {
+          "precisao": 0.967948717948718,
+          "revocacao": 0.949685534591195,
+          "f1": 0.9587301587301588,
+          "suporte": 318
+        },
+        "Requeima": {
+          "precisao": 0.8530183727034121,
+          "revocacao": 0.8507853403141361,
+          "f1": 0.8519003931847968,
+          "suporte": 382
+        },
+        "Septoriose": {
+          "precisao": 0.86875,
+          "revocacao": 0.7853107344632768,
+          "f1": 0.8249258160237388,
+          "suporte": 354
+        },
+        "TYLCV": {
+          "precisao": 0.945193171608266,
+          "revocacao": 0.9813432835820896,
+          "f1": 0.962929061784897,
+          "suporte": 1072
+        }
+      },
+      "matriz_confusao": [
+        [
+          302,
+          6,
+          10,
+          0
+        ],
+        [
+          2,
+          325,
+          26,
+          29
+        ],
+        [
+          8,
+          36,
+          278,
+          32
+        ],
+        [
+          0,
+          14,
+          6,
+          1052
+        ]
+      ]
+    },
+    "final": {
+      "f1_macro": 0.9486680396373691,
+      "f1_macro_ic95_bootstrap": [
+        0.9380949758575985,
+        0.9591896300882532
+      ],
+      "acuracia": 0.9576669802445907,
+      "por_classe": {
+        "Saudável": {
+          "precisao": 0.9904761904761905,
+          "revocacao": 0.9811320754716981,
+          "f1": 0.985781990521327,
+          "suporte": 318
+        },
+        "Requeima": {
+          "precisao": 0.88,
+          "revocacao": 0.9214659685863874,
+          "f1": 0.9002557544757033,
+          "suporte": 382
+        },
+        "Septoriose": {
+          "precisao": 0.9367816091954023,
+          "revocacao": 0.9209039548022598,
+          "f1": 0.9287749287749287,
+          "suporte": 354
+        },
+        "TYLCV": {
+          "precisao": 0.9840075258701787,
+          "revocacao": 0.9757462686567164,
+          "f1": 0.9798594847775176,
+          "suporte": 1072
+        }
+      },
+      "matriz_confusao": [
+        [
+          312,
+          6,
+          0,
+          0
+        ],
+        [
+          3,
+          352,
+          20,
+          7
+        ],
+        [
+          0,
+          18,
+          326,
+          10
+        ],
+        [
+          0,
+          24,
+          2,
+          1046
+        ]
+      ]
+    }
+  },
+  "robustez": [
+    {
+      "perturbacao": "original",
+      "f1_macro": 0.9486680396373691,
+      "acuracia": 0.9576669802445907
+    },
+    {
+      "perturbacao": "brilho -30%",
+      "f1_macro": 0.8200604130528631,
+      "acuracia": 0.8452492944496708
+    },
+    {
+      "perturbacao": "brilho +30%",
+      "f1_macro": 0.7947285392874138,
+      "acuracia": 0.8325493885230479
+    },
+    {
+      "perturbacao": "ruído gaussiano (sigma=15)",
+      "f1_macro": 0.1091672019959066,
+      "acuracia": 0.19332079021636878
+    },
+    {
+      "perturbacao": "desfoque 5x5",
+      "f1_macro": 0.664328445964784,
+      "acuracia": 0.7582314205079962
+    },
+    {
+      "perturbacao": "escala 50% (perda de resolução)",
+      "f1_macro": 0.6807653404526497,
+      "acuracia": 0.7671683913452493
+    },
+    {
+      "perturbacao": "rotação 90°",
+      "f1_macro": 0.9451503419534495,
+      "acuracia": 0.9543744120413923
+    }
+  ]
+}

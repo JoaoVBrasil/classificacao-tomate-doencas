@@ -85,6 +85,39 @@ def morph_mask(mask: Mask) -> Mask:
     return largest_component(cleaned)
 
 
+def grabcut_mask(image: Image, iterations: int = 5) -> Mask:
+    """Segment foreground from a central rectangle, without a fixed HSV threshold."""
+    if image.ndim != 3 or image.shape[2] != 3:
+        raise ValueError("GrabCut espera uma imagem BGR com três canais.")
+    if iterations < 1:
+        raise ValueError("iterations deve ser pelo menos 1.")
+
+    height, width = image.shape[:2]
+    margin_x = max(1, width // 20)
+    margin_y = max(1, height // 20)
+    rect_width = width - 2 * margin_x
+    rect_height = height - 2 * margin_y
+    if rect_width < 1 or rect_height < 1:
+        raise ValueError("A imagem é pequena demais para inicializar GrabCut.")
+
+    labels = np.zeros((height, width), dtype=np.uint8)
+    background_model = np.zeros((1, 65), dtype=np.float64)
+    foreground_model = np.zeros((1, 65), dtype=np.float64)
+    cv2.grabCut(
+        image,
+        labels,
+        (margin_x, margin_y, rect_width, rect_height),
+        background_model,
+        foreground_model,
+        iterations,
+        cv2.GC_INIT_WITH_RECT,
+    )
+    foreground = np.where(
+        (labels == cv2.GC_FGD) | (labels == cv2.GC_PR_FGD), 255, 0
+    ).astype(np.uint8)
+    return morph_mask(foreground)
+
+
 def proxy_reference_from_corners(image: Image, threshold: float = 18.0) -> Mask:
     """Estimate foreground from corner background colors; this is not a manual mask."""
     lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB).astype(np.float32)
