@@ -118,7 +118,7 @@ AI_USAGE.md       declaração de uso de IA generativa
 - [`docs/proposta.md`](docs/proposta.md): proposta M1.
 - [`images/README.md`](images/README.md): origem, licença e auditoria dos dados.
 - [`AI_USAGE.md`](AI_USAGE.md): uso de IA generativa (M1, M2 e M3).
-- [`CHECKLIST_M3A.md`](CHECKLIST_M3A.md): validação dos itens desta solicitação.
+- [`CHECKLIST_M3A.md`](CHECKLIST_M3A.md): checklist da seção 9 do M3-A.
 - [`PENDENCIAS_HUMANAS.md`](PENDENCIAS_HUMANAS.md): informações sem comprovação no Git.
 
 ## Vídeos

@@ -58,7 +58,7 @@ e no catálogo Open Library (ISBN 9780133356724 para Gonzalez & Woods).
 
 ## 3. Dados, referências e protocolo de avaliação
 
-**Dados.** O checkout local contém 18.160 imagens nas 10 pastas de tomate; a M3 usa
+**Dados.** A cópia local do projeto contém 18.160 imagens nas 10 pastas de tomate; a M3 usa
 10.628 JPG 256×256 de quatro classes: 1.591 saudáveis, 1.909 requeima, 1.771
 septoriose e 5.357 TYLCV. A equipe informa que filtrou do dataset PlantVillage
 apenas as imagens de tomate e identifica o ZIP local como versão
@@ -401,8 +401,9 @@ a ferramenta permanece disponível para uso futuro.
 `git shortlog -sne --all` nesse estado registra 28 commits sob o autor Git
 `Joao Brasil <joaovitorsbrasil11@gmail.com>`, entre 31/08/2026 e 30/11/2026.
 A tabela considera também os tipos de arquivos, datas e commits relevantes; a
-contagem, isoladamente, não mede participação. Os commits desta revisão são
-posteriores a esse recorte e não são usados para atribuir contribuições históricas.
+contagem, isoladamente, não mede participação. O levantamento limita-se aos
+registros até esse commit; alterações posteriores não são usadas para atribuir
+contribuições históricas.
 
 | Integrante | Evidência rastreável no Git | O que o histórico permite afirmar |
 |---|---|---|
@@ -415,8 +416,8 @@ separadamente; não há link de vídeo registrado neste repositório.
 
 **IA generativa:** detalhada em [`../AI_USAGE.md`](../AI_USAGE.md) (registro M3). Em resumo:
 Claude (Anthropic, chat) apoiou o desenvolvimento e a documentação da M3; o Copilot SDK
-no VS Code foi usado nesta revisão para as ferramentas de anotação/avaliação de máscaras e os
-experimentos documentados. O registro de uso não atribui confirmação ou revisão individual.
+no VS Code auxiliou as ferramentas de anotação/avaliação de máscaras e os experimentos
+documentados. O registro de uso não atribui confirmação ou revisão individual.
 
 ## 12. Reprodução
 
