@@ -2,7 +2,7 @@
 
 **Grupo 14 — Processamento de Imagens 2026-02**
 **Integrantes:** João Vitor Schwambach Brasil e Luiz Gustavo Machado Muller.
-**Versão avaliada:** commit/tag a preencher após o `git push` (ver README, seção “Versão de entrega”).
+**Versão avaliada:** tag `m3-final` = commit `0ea2d584c3f3a13e371fcd1afe06c7ce4886c418` (ver README, seção “Versão de entrega”).
 
 > Todos os números deste relatório vêm de `results/m3/` e foram gerados com a semente 42
 > pelos comandos da seção 12. A avaliação é feita sobre o PlantVillage (fotos de folha
