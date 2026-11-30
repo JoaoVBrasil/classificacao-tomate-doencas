@@ -408,11 +408,41 @@ contribuições históricas.
 | Integrante | Evidência rastreável no Git | O que o histórico permite afirmar |
 |---|---|---|
 | João Vitor Schwambach Brasil | O histórico sob `Joao Brasil` inclui o código e a documentação do histograma/segmentação HSV na M1 ([segmentação HSV, 01/09/2026](https://github.com/JoaoVBrasil/classificacao-tomate-doencas/commit/8a8fc228)), o pipeline, testes e relatório M2 ([M2, 27/10/2026](https://github.com/JoaoVBrasil/classificacao-tomate-doencas/commit/bcecac15)) e os módulos `audit.py`, `features.py`, `classify.py`, testes, resultados e relatório M3 ([M3, 30/11/2026](https://github.com/JoaoVBrasil/classificacao-tomate-doencas/commit/dcc6e745)). | Os commits sustentam atribuição Git de implementação e experimentos; também atribuem commits de documentação a esse autor. O histórico não comprova trabalho não commitado nem revisão individual. |
-| Luiz Gustavo Machado Muller | `git log --all --author="Luiz"` até `dcc6e745` não retorna commits; nenhum arquivo nesse histórico está atribuído a esse autor. | A documentação M2 declarava documentação, organização e revisão como papéis de Luiz, mas o histórico disponível não sustenta essa atribuição. A confirmação de trabalho não registrado no Git permanece em [`PENDENCIAS_HUMANAS.md`](../PENDENCIAS_HUMANAS.md). |
+| Luiz Gustavo Machado Muller | `git log --all --author="Luiz"` até `dcc6e745` não retorna commits; nenhum arquivo nesse histórico está atribuído a esse autor. | O histórico Git não atribui commits a Luiz. As responsabilidades declaradas pela dupla estão registradas na tabela abaixo, sem serem apresentadas como evidência de autoria Git. |
 
-O nome de autor do Git é evidência de autoria dos commits, não confirmação independente das
-contribuições de cada pessoa. A M3-B (vídeo, slides e demonstração) foi informada como entregue
-separadamente; não há link de vídeo registrado neste repositório.
+**Atividades do projeto e divisão de responsabilidades (declaração da dupla).** O trabalho foi
+desenvolvido em dupla, com apoio mútuo ao longo de todas as etapas. A tabela indica quem assumiu
+a responsabilidade principal por cada atividade; em várias delas houve discussão, revisão e
+decisões conjuntas. Parte do trabalho conjunto (reuniões, revisões e decisões) não deixa registro
+individual no Git, e os commits do repositório estão concentrados em um único autor Git.
+
+| # | Atividade | Etapa | Responsável principal | Observação |
+|---|---|---|---|---|
+| 1 | Definição do problema, objetivos e escopo (classificação de doenças em folhas de tomate) | M1 | Ambos | Decisão conjunta |
+| 2 | Escolha do conjunto de dados (PlantVillage, subconjunto de 4 classes) e registro de origem e licença | M1 | Ambos | |
+| 3 | Revisão bibliográfica e fundamentação | M1 | Luiz | |
+| 4 | Experimento de histograma HSV por classe | M1 | João | |
+| 5 | Experimento de segmentação HSV | M1 | João | |
+| 6 | Proposta do projeto e plano das etapas | M1 | Luiz | Revisão técnica: João |
+| 7 | Pipeline da M2 (segmentação, morfologia, descritores de cor, geometria e GLCM) | M2 | João | |
+| 8 | Testes automatizados do pipeline | M2 | João | |
+| 9 | Relatório da M2 e resposta ao feedback da M1 | M2 | Luiz | Revisão técnica: João |
+| 10 | Auditoria dos dados (duplicatas, variantes aumentadas) e divisão treino/validação/teste agrupada | M3 | João | |
+| 11 | Extração de atributos e classificação (baseline B0/B1 e modelo final) | M3 | João | |
+| 12 | Comparações controladas (atributos, segmentação, pré-processamento) | M3 | João | Interpretação: Ambos |
+| 13 | Teste de viés de fundo e análise de robustez | M3 | João | Interpretação: Ambos |
+| 14 | Avaliação final no teste, métricas, matriz de confusão e intervalos de confiança | M3 | João | |
+| 15 | Análise de erros, limitações e ameaças à validade | M3 | Ambos | |
+| 16 | Comparação com máscaras GrabCut (referência automática) | M3 | João | |
+| 17 | Relatório final, README e organização do repositório | M3 | Luiz | Revisão técnica: João |
+| 18 | Declaração de uso de IA e registro de fontes | M3 | Ambos | |
+| 19 | Revisão cruzada dos materiais e verificação dos links | M3 | Luiz | |
+| 20 | Submissão da versão final (tag e commit) | M3 | Ambos | |
+
+O nome de autor do Git é evidência de autoria dos commits; a tabela acima registra a divisão
+de responsabilidades declarada pela dupla e o apoio mútuo, incluindo atividades sem autoria
+individual identificável no histórico. A M3-B (vídeo, slides e demonstração) foi informada como
+entregue separadamente; não há link de vídeo registrado neste repositório.
 
 **IA generativa:** detalhada em [`../AI_USAGE.md`](../AI_USAGE.md) (registro M3). Em resumo:
 Claude (Anthropic, chat) apoiou o desenvolvimento e a documentação da M3; o Copilot SDK
