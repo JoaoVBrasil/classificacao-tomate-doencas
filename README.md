@@ -129,4 +129,4 @@ AI_USAGE.md       declaração de uso de IA generativa
 
 ## Versão de entrega
 
-- Tag `m3-final` = commit `0ea2d584c3f3a13e371fcd1afe06c7ce4886c418`.
+- Tag: `m3-final`.
