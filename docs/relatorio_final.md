@@ -383,7 +383,7 @@ está disponível para um trabalho futuro. Nesta entrega, não há Dice/IoU cont
 
 | Etapa | O que foi feito | Evidência |
 |---|---|---|
-| M1 | Proposta, histograma HSV e segmentação por limiar em 1 amostra | `docs/proposta.md`, `docs/experiment_*` |
+| M1 | Proposta e registros dos experimentos iniciais de histograma HSV e segmentação por limiar em uma amostra | `docs/proposta.md`, `docs/experiment_*` |
 | M2 | Pipeline executável, 48 imagens, morfologia comparada, atributos de cor/textura/geometria, proxy Dice/IoU | `docs/relatorio_m2.md`, `results/m2/` |
 | M3 | Auditoria de duplicatas, divisão agrupada, classificador, baseline, 4 ablações, robustez, comparação GrabCut/fundo; ferramenta de anotação manual criada, sem máscaras humanas (fora do escopo desta entrega) | este relatório, `results/m3/`, `annotate.py`, `evaluate_masks.py` |
 

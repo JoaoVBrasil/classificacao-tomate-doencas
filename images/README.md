@@ -48,17 +48,17 @@ completo M3:
 python -m tomato_pdi run-all --dataset-dir images/tomato_subset --results-dir results/m3
 ```
 
-Na revisão de 30/11/2026, `git ls-files images/` listou somente este README;
-`images/tomato_subset/` e `images/images.zip` não estão rastreados. Ambos são
-excluídos do Git por `.gitignore`. Um clone novo precisa obter os dados
-separadamente. Commits públicos antigos não foram reescritos e podem conter
-arquivos do dataset no histórico. A estrutura e os nomes das classes podem variar
-conforme a versão.
+No estado publicado do repositório, somente este README está versionado em
+`images/`; `images/tomato_subset/` e `images/images.zip` não estão rastreados.
+Ambos são excluídos do Git por `.gitignore`. Uma nova cópia do repositório precisa
+obter os dados separadamente. Commits públicos antigos não foram reescritos e
+podem conter arquivos do dataset no histórico. A estrutura e os nomes das classes
+podem variar conforme a versão.
 
 
 ## Quantidade e características
 
-- Dataset original PlantVillage: aproximadamente **54 mil imagens**, **38 classes**, cobrindo **14 espécies** [1, 2]. O registro Mendeley acima descreve uma coleção de 61.486 imagens em 39 classes, com aumentos de dados.
+- **Fontes e versões diferentes:** as referências [1, 2] descrevem a coleção PlantVillage original com aproximadamente **54 mil imagens**, **38 classes** e **14 espécies**. O registro Mendeley de 2019 citado acima descreve outra distribuição, com **61.486 imagens**, **39 classes** e seis técnicas de aumento. Esses números vêm de fontes e versões/distribuições distintas; não são contagens concorrentes do subconjunto local.
 - Cópia local filtrada pela equipe: **18.160 imagens** nas 10 pastas de tomate (9 doenças + 1 classe saudável); quatro classes, totalizando 10.628 imagens, são usadas na M3.
 - O conjunto é descrito nas referências como imagens de condições controladas; porém, na cópia local inspecionada para M2 há fundos variados e algumas imagens com folhas sobrepostas. A adequação da versão local e a diferença para fotografias de campo são limitações documentadas em `../docs/relatorio_m2.md`.
 
@@ -71,7 +71,7 @@ conforme a versão.
 
 (Nomes de pasta/classe podem variar ligeiramente conforme o espelho escolhido — conferir ao baixar.)
 
-### Contagem observada no checkout local
+### Contagem observada na cópia local
 
 | Pasta | Imagens |
 |---|---:|

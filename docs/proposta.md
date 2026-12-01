@@ -197,8 +197,8 @@ A investigação foi iniciada com o download e a inspeção visual das imagens d
 
 - [X] Baixar o subconjunto de tomate do PlantVillage (ver [`images/README.md`](../images/README.md))
 - [X] Inspecionar manualmente pelo menos 15–20 imagens de cada uma das 4 classes — observações registradas abaixo
-- [X] Verificar separação por histograma de cor em HSV — ver [`docs/experiment_histograma/`](../docs/experiment_histograma/)
-- [X] Testar segmentação folha/fundo em um pequeno lote de imagens — ver [`docs/experiment_segmentacao/`](../docs/experiment_segmentacao/)
+- [X] Verificar separação por histograma de cor em HSV — registro do experimento inicial da M1: [`docs/experiment_histograma/`](../docs/experiment_histograma/)
+- [X] Testar segmentação folha/fundo em um pequeno lote de imagens — registro do experimento inicial da M1: [`docs/experiment_segmentacao/`](../docs/experiment_segmentacao/)
 - [X] Atualizar esta seção com os resultados dos testes, incluindo imagens de exemplo quando possível
 
 #### Inspeção visual das imagens
@@ -215,9 +215,9 @@ Pela observação, foi possível perceber diferenças entre as quatro classes, p
 
 #### Resumo dos testes quantitativos
 
-**Histograma de cor (HSV):** o canal de matiz (H) mostrou distribuição visivelmente diferente para `Tomato_Yellow_Leaf_Curl_Virus` (concentrada em tons mais amarelados) em relação às demais classes, mas `healthy` e `Septoria_leaf_spot` se sobrepuseram bastante entre si. Ou seja, o matiz sozinho discrimina bem o vira-cabeça-amarelo, mas não separa as outras três. Detalhes, código e o histograma gerado em [`docs/experiment_histograma/`](../docs/experiment_histograma/).
+**Histograma de cor (HSV):** registro do experimento inicial da M1. O canal de matiz (H) mostrou distribuição visivelmente diferente para `Tomato_Yellow_Leaf_Curl_Virus` (concentrada em tons mais amarelados) em relação às demais classes, mas `healthy` e `Septoria_leaf_spot` se sobrepuseram bastante entre si. O matiz sozinho não separa todas as quatro classes. Detalhes, código e o histograma gerado estão em [`docs/experiment_histograma/`](../docs/experiment_histograma/).
 
-**Segmentação folha/fundo (HSV + morfologia):** testada em 1 imagem por classe. Funcionou bem para `healthy`, `Late_blight` e `Septoria_leaf_spot`; falhou parcialmente em `Tomato_Yellow_Leaf_Curl_Virus`, cuja máscara ficou mais "quadrada" e cortou parte da folha — provavelmente porque o amarelecimento característico dessa doença cai fora da faixa de matiz configurada como "folha". Isso é um contraponto interessante à hipótese da Seção 8.1 (que apostava nessa classe como a mais fácil de separar): o mesmo sintoma que a distingue visualmente também parece atrapalhar a segmentação. Análise completa, imagens e próximos passos em [`docs/experiment_segmentacao/`](../docs/experiment_segmentacao/).
+**Segmentação folha/fundo (HSV + morfologia):** registro do experimento inicial da M1, testado em uma imagem por classe. Funcionou visualmente para `healthy`, `Late_blight` e `Septoria_leaf_spot`; falhou parcialmente em `Tomato_Yellow_Leaf_Curl_Virus`. O resultado é preliminar e não representa a avaliação quantitativa posterior. Imagens e método estão no [`registro do experimento de segmentação da M1`](../docs/experiment_segmentacao/).
 
 #### Conclusão da investigação inicial
 

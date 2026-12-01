@@ -1,4 +1,7 @@
-# Experimento — Histograma de cor em HSV
+# Experimento inicial da M1 — Histograma de cor em HSV
+
+> Registro histórico e exploratório da M1. A análise final da classificação está
+> em [`../relatorio_final.md`](../relatorio_final.md).
 
 ## Objetivo
 
@@ -43,19 +46,13 @@ O resultado gerado pelo experimento está em:
 
 ## Análise
 
-O histograma será analisado para verificar se as distribuições de cor apresentam diferenças entre as quatro classes.
-
-A observação será focada principalmente em identificar se alguma classe apresenta uma distribuição de cores diferente das demais e se essas diferenças podem ser úteis para a classificação.
+O canal H apresentou diferenças visíveis entre as classes. `Tomato___Tomato_Yellow_Leaf_Curl_Virus`
+teve maior concentração em uma faixa de matizes amarelados, enquanto `Tomato___healthy` e
+`Tomato___Septoria_leaf_spot` tiveram distribuições mais sobrepostas. Esta observação vem da
+amostra exploratória da M1 e não mede desempenho de classificação.
 
 ## Conclusão
 
-O experimento representa uma primeira verificação sobre a utilização de características de cor no pipeline.
-
-A conclusão final será definida a partir da análise do histograma e da comparação entre as classes.
-
-
-#### Histograma de cor HSV
-
-Foi realizado um primeiro teste utilizando a distribuição do canal H (matiz) do espaço HSV nas quatro classes. O histograma apresentou diferenças na distribuição de matiz entre as classes. A classe `Tomato___Tomato_Yellow_Leaf_Curl_Virus` apresentou uma concentração diferente das demais, principalmente em uma faixa de matizes associada a tons mais amarelados. Por outro lado, `Tomato___healthy` e `Tomato___Septoria_leaf_spot` apresentaram maior sobreposição.
-
-Esse resultado indica que o canal H pode ser útil como uma característica de cor, mas provavelmente não será suficiente sozinho para separar todas as quatro classes. Por isso, a investigação continuará considerando outras características de cor e, posteriormente, características de textura.
+Este experimento inicial indicou que o canal H pode contribuir como característica de cor, mas
+não separa sozinho todas as classes. Essa observação motivou a investigação posterior de outros
+atributos de cor e textura, documentada no relatório final.

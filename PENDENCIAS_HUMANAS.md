@@ -14,8 +14,11 @@ projeto e pelo histórico Git.
   `without_augmentation` e a origem/licença do arquivo específico foram
   informadas pela equipe, mas não têm confirmação independente registrada.
 - **Acessibilidade dos links sem autenticação:** os links relativos dos documentos
-  foram verificados, mas a abertura de links públicos em uma janela sem
-  autenticação requer confirmação humana.
+  foram verificados. Requisições HTTP sem autenticação retornaram 200 para
+  GitHub, YouTube, Mendeley, arXiv, Frontiers, JMLR e alguns DOIs; IEEE retornou
+  202, a página da ACM retornou 403 e Open Library redirecionou para uma etapa de
+  verificação humana. Esses resultados não confirmam a abertura em navegador
+  anônimo; essa conferência permanece humana.
 - **Link de M3-B:** vídeo, slides e demonstração foram informados como entregues
   separadamente, mas o endereço público não está registrado no projeto.
 
